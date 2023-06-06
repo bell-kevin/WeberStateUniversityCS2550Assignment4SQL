@@ -5,7 +5,25 @@
 --SQL
 
 --Problem #1
-
+SELECT distinct
+    students.firstname
+    || ' '
+    || students.lastname AS fullname,
+    students.phone,
+    students.city,
+    students.state as st,
+    students.zip,
+    courses.subjectdescription
+FROM
+         students
+    JOIN registration ON students.studentid = registration.studentid
+    JOIN sections ON sections.sectionid = registration.sectionid
+    JOIN courses ON sections.courseid = courses.courseid
+WHERE
+    courses.subjectdescription LIKE '%Engineer%'
+ORDER BY
+    courses.subjectdescription,
+    fullname;
 
 --Problem #2
 
