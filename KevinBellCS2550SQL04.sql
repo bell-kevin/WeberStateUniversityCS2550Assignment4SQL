@@ -172,3 +172,25 @@ ORDER BY
     registration.registrationdate DESC;
     
 --Problem #10
+SELECT
+    students.firstname,
+    students.lastname,
+    to_char(students.tuitionbalance, '$9999.99') AS tuition,
+    CASE
+        WHEN students.tuitionbalance >= 9900 THEN
+            'Nearing Limit'
+        WHEN students.tuitionbalance >= 9800
+             AND students.tuitionbalance < 9900 THEN
+            'Approaching Limit'
+    END                                          AS message
+FROM
+         students
+    JOIN registration ON students.studentid = registration.studentid
+WHERE
+    students.tuitionbalance > 9800
+GROUP BY
+    students.firstname,
+    students.lastname,
+    students.tuitionbalance
+ORDER BY
+    students.tuitionbalance DESC;
