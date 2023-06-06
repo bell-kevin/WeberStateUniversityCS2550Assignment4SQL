@@ -101,6 +101,21 @@ ORDER BY
     sections.sectionid;
     
 --Problem #6
+SELECT
+    sections.locationid AS locationid,
+    courses.subjectcode,
+    courses.coursenumber,
+    sections.capacity
+FROM
+    sections
+    INNER JOIN courses ON sections.courseid = courses.courseid
+WHERE
+    sections.locationid LIKE '_5%'
+    AND (courses.subjectcode = 'PE' OR courses.subjectcode = 'CS')
+ORDER BY
+    courses.subjectcode,
+    courses.coursenumber,
+    sections.capacity;
 
 --Problem #7
 
