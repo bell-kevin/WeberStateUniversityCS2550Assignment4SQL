@@ -81,7 +81,25 @@ ORDER BY
     st;
 
 --Problem #5
-
+SELECT
+    rpad(professor.firstname
+         || ' '
+         || professor.lastname, 30, '.') AS "Professor Name",
+    professor.zip                   AS "ZIP",
+    sections.capacity               AS "CAPACITY",
+    to_char(sections.sectionid)     AS "SECTIONID",
+    courses.subjectcode             AS "SUBJ",
+    courses.coursenumber            AS "COURS"
+FROM
+         professor
+    JOIN sections ON professor.professorid = sections.professorid
+    JOIN courses ON sections.courseid = courses.courseid
+WHERE
+        courses.subjectcode = 'NUTR'
+    AND sections.capacity = 15
+ORDER BY
+    sections.sectionid;
+    
 --Problem #6
 
 --Problem #7
