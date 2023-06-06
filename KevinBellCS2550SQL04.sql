@@ -38,9 +38,27 @@ WHERE
 ORDER BY
     courses.subjectdescription,
     courses.coursenumber;
-
+    
 --Problem #3
-
+SELECT
+    professor.lastname
+    || ', '
+    || substr(professor.firstname, 1, 1)
+    || '.'               AS professorlastfirst,
+    sections.sectionid,
+    courses.subjectcode  AS subj,
+    courses.coursenumber AS cnum
+FROM
+         professor
+    INNER JOIN sections ON professor.professorid = sections.professorid
+    INNER JOIN courses ON courses.courseid = sections.courseid
+WHERE
+    courses.coursenumber BETWEEN '3000' AND '4999'
+    AND courses.subjectcode = 'WEB'
+ORDER BY
+    professorlastfirst,
+    sections.sectionid;
+    
 --Problem #4
 
 --Problem #5
