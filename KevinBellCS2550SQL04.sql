@@ -118,7 +118,23 @@ ORDER BY
     sections.capacity;
 
 --Problem #7
-
+SELECT DISTINCT
+    city,
+    state AS st,
+    CASE
+        WHEN state = 'SD' THEN
+            'South Dakota'
+        WHEN state = 'ID' THEN
+            'Idaho'
+    END   AS fullstname
+FROM
+    students
+WHERE
+    state IN ( 'SD', 'ID' )
+ORDER BY
+    city,
+    state;
+    
 --Problem #8
 
 --Problem #9
