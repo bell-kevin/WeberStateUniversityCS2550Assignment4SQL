@@ -26,6 +26,18 @@ ORDER BY
     fullname;
 
 --Problem #2
+SELECT
+    upper(substr(courses.subjectcode, 1, 1))
+    || lower(substr(courses.subjectcode, 2)) AS sucd,
+    courses.coursenumber as cours,
+    courses.subjectdescription
+FROM
+    courses
+WHERE
+    substr(courses.subjectdescription, 14, 1) = '&'
+ORDER BY
+    courses.subjectdescription,
+    courses.coursenumber;
 
 --Problem #3
 
