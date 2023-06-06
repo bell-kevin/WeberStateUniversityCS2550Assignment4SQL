@@ -136,7 +136,26 @@ ORDER BY
     state;
     
 --Problem #8
-
+SELECT
+    firstname
+    || ' '
+    || lastname
+    || ' '
+    || streetaddress
+    || ' '
+    || city
+    || ' '
+    || state
+    || ' '
+    || zip AS "Mailing Address"
+FROM
+    professor
+WHERE
+        city = 'Aberdeen'
+    AND state = 'SD'
+ORDER BY
+    "Mailing Address" ASC;
+    
 --Problem #9
 
 --Problem #10
