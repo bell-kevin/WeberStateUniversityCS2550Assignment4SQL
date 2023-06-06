@@ -157,5 +157,18 @@ ORDER BY
     "Mailing Address" ASC;
     
 --Problem #9
-
+SELECT
+    students.firstname,
+    students.lastname,
+    to_char(students.tuitionbalance, '$9999.99')                  AS tuition,
+    to_char(registration.registrationdate, 'Mon DD YYYY HH:MI PM') AS regdate
+FROM
+         students
+    INNER JOIN registration ON students.studentid = registration.studentid
+WHERE
+        EXTRACT(MONTH FROM registration.registrationdate) = 7
+    AND EXTRACT(DAY FROM registration.registrationdate) = 31
+ORDER BY
+    registration.registrationdate DESC;
+    
 --Problem #10
