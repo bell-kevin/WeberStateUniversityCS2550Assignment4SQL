@@ -60,6 +60,25 @@ ORDER BY
     sections.sectionid;
     
 --Problem #4
+SELECT
+    lpad(students.studentid, 20, '*') AS studentid,
+    lower(students.firstname)         AS firstname,
+    students.lastname                 AS lastname,
+    students.zip                      AS zip,
+    upper(students.city)              AS city,
+    students.state                    AS st
+FROM
+    students
+WHERE
+    ( students.city = 'Aberdeen'
+      AND students.state = 'SD' )
+    OR ( students.city = 'Rock Springs'
+         AND students.state = 'WY' )
+ORDER BY
+    lastname,
+    firstname,
+    city,
+    st;
 
 --Problem #5
 
