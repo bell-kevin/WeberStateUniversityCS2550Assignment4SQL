@@ -172,7 +172,7 @@ ORDER BY
     registration.registrationdate DESC;
     
 --Problem #10
-SELECT
+SELECT DISTINCT
     students.firstname,
     students.lastname,
     to_char(students.tuitionbalance, '$9999.99') AS tuition,
@@ -182,15 +182,12 @@ SELECT
         WHEN students.tuitionbalance >= 9800
              AND students.tuitionbalance < 9900 THEN
             'Approaching Limit'
-    END                                          AS message
+    END                                          AS message,
+    students.tuitionbalance
 FROM
          students
-    JOIN registration ON students.studentid = registration.studentid
+    INNER JOIN registration ON students.studentid = registration.studentid
 WHERE
     students.tuitionbalance > 9800
-GROUP BY
-    students.firstname,
-    students.lastname,
-    students.tuitionbalance
 ORDER BY
     students.tuitionbalance DESC;
